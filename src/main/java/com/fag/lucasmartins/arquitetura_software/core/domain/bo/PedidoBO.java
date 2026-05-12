@@ -1,10 +1,11 @@
 package com.fag.lucasmartins.arquitetura_software.core.domain.bo;
 
-import com.fag.lucasmartins.arquitetura_software.core.domain.exceptions.DomainException;
-
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+
+import com.fag.lucasmartins.arquitetura_software.core.domain.exceptions.DomainException;
 
 public class PedidoBO {
 
@@ -17,6 +18,8 @@ public class PedidoBO {
     private List<PedidoProdutoBO> itens = new ArrayList<>();
 
     private double valorTotal;
+
+    private LocalDateTime dataOcorrencia;
 
     public void validarCamposObrigatorios() {
         if (this.pessoa == null) {
@@ -88,6 +91,14 @@ public class PedidoBO {
 
     public void setValorTotal(double valorTotal) {
         this.valorTotal = valorTotal;
+    }
+
+    public LocalDateTime getDataOcorrencia() {
+        return dataOcorrencia;
+    }
+
+    public void setDataOcorrencia(LocalDateTime dataOcorrencia) {
+        this.dataOcorrencia = dataOcorrencia;
     }
 
 }
